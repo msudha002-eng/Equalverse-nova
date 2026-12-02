@@ -1,0 +1,753 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050816">
+<title>EQUALVERSE NOVA | Enter the Unknown</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg:#050816;
+  --panel:rgba(15,24,48,.78);
+  --line:rgba(148,184,255,.18);
+  --cyan:#72f3ff;
+  --blue:#718dff;
+  --violet:#b28aff;
+  --white:#f5f7ff;
+  --muted:#9baac5;
+}
+
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--white);
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+button { font:inherit; cursor:pointer; }
+
+#universe {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:-3;
+}
+.ambient {
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 40%,transparent 10%,#050816 85%),
+    linear-gradient(180deg,rgba(5,8,22,.12),#050816 95%);
+}
+.grain {
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  opacity:.12;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+}
+header {
+  position:fixed;
+  z-index:20;
+  top:0;
+  left:0;
+  right:0;
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:rgba(5,8,22,.65);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(22px);
+}
+.brand {
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  letter-spacing:2px;
+  font-size:19px;
+}
+.brand span { color:var(--cyan); }
+nav { display:flex; gap:23px; align-items:center; }
+nav a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:12px;
+  transition:.25s;
+}
+nav a:hover { color:var(--cyan); }
+.live {
+  font-size:10px;
+  letter-spacing:1px;
+  border:1px solid #72f3ff55;
+  border-radius:30px;
+  padding:9px 13px;
+  color:var(--cyan);
+}
+.hero {
+  min-height:100vh;
+  padding:130px 7% 70px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:25px;
+  max-width:1450px;
+  margin:auto;
+}
+.eyebrow {
+  color:var(--cyan);
+  letter-spacing:4px;
+  font-size:10px;
+  font-weight:700;
+}
+h1 {
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(54px,8vw,105px);
+  line-height:.94;
+  letter-spacing:-5px;
+  margin:25px 0;
+}
+.gradient {
+  background:linear-gradient(100deg,#fff,#8ceaff 45%,#a98bff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.hero p {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:510px;
+  font-size:15px;
+}
+.buttons {
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-top:30px;
+}
+.btn {
+  padding:14px 21px;
+  border-radius:9px;
+  border:1px solid var(--line);
+  color:white;
+  background:#ffffff09;
+  transition:.3s;
+}
+.btn.primary {
+  background:linear-gradient(110deg,var(--cyan),#a6b3ff);
+  color:#06101b;
+  font-weight:800;
+  border:0;
+}
+.btn:hover { transform:translateY(-4px); box-shadow:0 12px 35px #6b9fff35; }
+.scene {
+  min-height:440px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  perspective:900px;
+}
+.portal {
+  width:min(360px,75vw);
+  aspect-ratio:1;
+  border-radius:50%;
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle at 50% 50%,#050816 35%,transparent 36%),
+    conic-gradient(from 0deg,#72f3ff,#536bff,#b28aff,#72f3ff);
+  box-shadow:0 0 30px #72f3ff55,0 0 110px #6b74ff55;
+  animation:portal 18s linear infinite;
+}
+.portal:before {
+  content:"";
+  position:absolute;
+  inset:13px;
+  border-radius:50%;
+  border:2px solid #b2faffaa;
+  box-shadow:inset 0 0 35px #72f3ff77,0 0 30px #72f3ff55;
+}
+.portal:after {
+  content:"";
+  position:absolute;
+  inset:-35px;
+  border:1px solid #8aaaff66;
+  border-radius:50%;
+  transform:rotateX(70deg);
+}
+.core {
+  width:55%;
+  height:55%;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#e5ffff,#56d7ff 12%,#5365ce 38%,#111b45 75%);
+  box-shadow:inset -20px -25px 45px #020617,0 0 65px #62dcff99;
+  animation:pulse 4s ease-in-out infinite;
+}
+@keyframes portal { to { transform:rotate(360deg); } }
+@keyframes pulse { 50% { transform:scale(1.08); filter:brightness(1.3); } }
+.float {
+  position:absolute;
+  color:#b8eaff;
+  font-size:11px;
+  letter-spacing:2px;
+  animation:float 5s ease-in-out infinite;
+}
+.f1 { top:12%; right:0; }
+.f2 { bottom:15%; left:0; animation-delay:1s; }
+@keyframes float { 50% { transform:translateY(-15px); } }
+
+section {
+  width:min(1150px,88%);
+  margin:100px auto;
+  scroll-margin-top:100px;
+}
+.section-head { margin-bottom:32px; }
+.section-head h2 {
+  font:600 clamp(32px,5vw,48px) 'Space Grotesk',sans-serif;
+  margin:12px 0;
+}
+.section-head p { color:var(--muted); line-height:1.7; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+.card {
+  position:relative;
+  min-height:235px;
+  padding:25px;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:linear-gradient(145deg,rgba(23,39,75,.8),rgba(9,16,34,.88));
+  transition:.35s;
+  cursor:pointer;
+}
+.card:hover {
+  transform:translateY(-8px);
+  border-color:#72f3ff88;
+  box-shadow:0 18px 55px #3e72ff22;
+}
+.card .symbol {
+  font-size:34px;
+  margin-bottom:28px;
+  display:block;
+  filter:drop-shadow(0 0 12px #72f3ff66);
+}
+.card h3 { font-size:18px; margin:0 0 10px; }
+.card p { font-size:13px; color:var(--muted); line-height:1.7; }
+.card .more { color:var(--cyan); font-size:11px; margin-top:20px; display:block; }
+
+.panel {
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:28px;
+  backdrop-filter:blur(20px);
+}
+.split {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+}
+.stat {
+  font:700 38px 'Space Grotesk',sans-serif;
+  color:var(--cyan);
+}
+.small { color:var(--muted); font-size:12px; line-height:1.7; }
+.progress {
+  height:7px;
+  background:#ffffff15;
+  border-radius:20px;
+  overflow:hidden;
+  margin:15px 0;
+}
+.progress div {
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--cyan),var(--violet));
+  transition:1s;
+}
+.quiz-question { font-size:19px; line-height:1.6; margin:15px 0 22px; }
+.answers { display:grid; gap:10px; }
+.answer {
+  text-align:left;
+  padding:15px;
+  border-radius:10px;
+  border:1px solid var(--line);
+  background:#ffffff08;
+  color:white;
+  transition:.2s;
+}
+.answer:hover { border-color:var(--cyan); background:#72f3ff12; }
+.answer.correct { border-color:#61e6ac; background:#61e6ac20; }
+.answer.wrong { border-color:#ff8495; background:#ff849520; }
+#feedback { color:var(--cyan); min-height:28px; margin-top:15px; }
+footer {
+  padding:45px 7%;
+  text-align:center;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:12px;
+}
+.modal {
+  position:fixed;
+  z-index:50;
+  inset:0;
+  background:#020512df;
+  display:none;
+  place-items:center;
+  padding:20px;
+  backdrop-filter:blur(15px);
+}
+.modal.open { display:grid; }
+.modal-box {
+  width:min(520px,100%);
+  padding:30px;
+  background:#111c35;
+  border:1px solid #72f3ff55;
+  border-radius:18px;
+  box-shadow:0 0 70px #527aff30;
+}
+.modal-box h2 { font-family:'Space Grotesk'; }
+.modal-box p { color:var(--muted); line-height:1.8; }
+.close { float:right; }
+#toast {
+  position:fixed;
+  z-index:60;
+  bottom:25px;
+  left:50%;
+  transform:translate(-50%,100px);
+  opacity:0;
+  background:#142544;
+  border:1px solid #72f3ff66;
+  padding:13px 20px;
+  border-radius:30px;
+  transition:.35s;
+  font-size:12px;
+}
+#toast.show { transform:translate(-50%,0); opacity:1; }
+
+@media(max-width:750px) {
+  header { padding:0 5%; height:65px; }
+  nav { gap:12px; }
+  nav a { font-size:10px; }
+  .live { display:none; }
+  .hero {
+    grid-template-columns:1fr;
+    text-align:center;
+    padding-top:120px;
+  }
+  .hero p { margin:auto; }
+  .buttons { justify-content:center; }
+  .scene { min-height:330px; }
+  .portal { width:245px; }
+  .grid { grid-template-columns:1fr 1fr; }
+  .card { padding:18px; min-height:215px; }
+  .split { grid-template-columns:1fr; }
+}
+@media(max-width:420px) {
+  nav { gap:9px; }
+  nav a { font-size:9px; }
+  .brand { font-size:15px; }
+  .grid { grid-template-columns:1fr; }
+  h1 { letter-spacing:-3px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="universe"></canvas>
+<div class="ambient"></div>
+<div class="grain"></div>
+
+<header>
+  <div class="brand">EQUALVERSE <span>NOVA</span></div>
+  <nav>
+    <a href="#world">Explore</a>
+    <a href="#missions">Missions</a>
+    <a href="#arena">Arena</a>
+  </nav>
+  <div class="live">● UNIVERSE ONLINE</div>
+</header>
+
+<main>
+  <div class="hero" id="home">
+    <div>
+      <div class="eyebrow">A NEW DIMENSION OF EQUALITY</div>
+      <h1>BEYOND<br><span>BOUNDARIES.</span></h1>
+      <p>
+        Step into a world where knowledge becomes an adventure.
+        Explore equality, discover new perspectives, challenge
+        assumptions and shape a better future.
+      </p>
+      <div class="buttons">
+        <button class="btn primary" onclick="enterWorld()">ENTER THE UNIVERSE ↗</button>
+        <button class="btn" onclick="speak('Welcome to Equalverse Nova. Your journey of discovery begins here.')">▶ HEAR INTRODUCTION</button>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="float f1">NOVA CORE / 001</div>
+      <div class="portal"><div class="core"></div></div>
+      <div class="float f2">DISCOVER. QUESTION. TRANSFORM.</div>
+    </div>
+  </div>
+
+  <section id="world">
+    <div class="section-head">
+      <div class="eyebrow">YOUR JOURNEY STARTS HERE</div>
+      <h2>Explore the universe.</h2>
+      <p>Choose a dimension. Every discovery opens a new perspective.</p>
+    </div>
+    <div class="grid">
+      <article class="card" onclick="openPanel('The Equality Dimension','Explore equal opportunities, representation, fairness and inclusion through interactive discoveries.')">
+        <span class="symbol">◈</span>
+        <h3>Equality Dimension</h3>
+        <p>Discover what equality means in everyday life and across society.</p>
+        <span class="more">EXPLORE DIMENSION ↗</span>
+      </article>
+      <article class="card" onclick="openPanel('The Reality Lab','Explore real-world situations, examine choices and understand different perspectives.')">
+        <span class="symbol">◎</span>
+        <h3>Reality Lab</h3>
+        <p>Explore realistic situations and make thoughtful decisions.</p>
+        <span class="more">ENTER THE LAB ↗</span>
+      </article>
+      <article class="card" onclick="openPanel('The Discovery Archive','Explore stories, milestones, ideas and people who helped advance equality.')">
+        <span class="symbol">⌘</span>
+        <h3>Discovery Archive</h3>
+        <p>Stories and milestones that changed how people see the world.</p>
+        <span class="more">OPEN ARCHIVE ↗</span>
+      </article>
+      <article class="card" onclick="openPanel('The Innovation Zone','Explore creative ideas, future possibilities and ways to make communities more inclusive.')">
+        <span class="symbol">✧</span>
+        <h3>Innovation Zone</h3>
+        <p>Imagine and design a more inclusive future.</p>
+        <span class="more">START CREATING ↗</span>
+      </article>
+      <article class="card" onclick="document.querySelector('#arena').scrollIntoView({behavior:'smooth'})">
+        <span class="symbol">⌬</span>
+        <h3>Challenge Arena</h3>
+        <p>Test your knowledge with questions and reasoning challenges.</p>
+        <span class="more">ENTER ARENA ↗</span>
+      </article>
+      <article class="card" onclick="openPanel('The Voices Dimension','Explore different experiences, listen to perspectives and understand why every voice matters.')">
+        <span class="symbol">◉</span>
+        <h3>Voices Dimension</h3>
+        <p>Different perspectives. Shared humanity. Stronger communities.</p>
+        <span class="more">LISTEN & DISCOVER ↗</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="missions">
+    <div class="section-head">
+      <div class="eyebrow">YOUR PROGRESS</div>
+      <h2>Mission control.</h2>
+      <p>Every completed challenge moves your exploration forward.</p>
+    </div>
+    <div class="split">
+      <div class="panel">
+        <div class="eyebrow">EXPLORER STATUS</div>
+        <div class="stat" id="xp">000 XP</div>
+        <p class="small">Your discovery points</p>
+        <div class="progress"><div id="xpbar"></div></div>
+        <p class="small" id="level">LEVEL 01 · NEW EXPLORER</p>
+      </div>
+      <div class="panel">
+        <div class="eyebrow">DAILY MISSION</div>
+        <h3>Think Beyond Boundaries</h3>
+        <p class="small">Complete a challenge in the arena and earn discovery points.</p>
+        <button class="btn primary" onclick="document.querySelector('#arena').scrollIntoView({behavior:'smooth'})">ACCEPT MISSION ↗</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="arena">
+    <div class="section-head">
+      <div class="eyebrow">KNOWLEDGE MEETS CURIOSITY</div>
+      <h2>The challenge arena.</h2>
+      <p>Think carefully. Choose an answer. Discover why it matters.</p>
+    </div>
+    <div class="panel">
+      <div class="eyebrow" id="qcount">CHALLENGE 01</div>
+      <div class="quiz-question" id="question">What does equal opportunity mean?</div>
+      <div class="answers" id="answers"></div>
+      <div id="feedback"></div>
+      <button class="btn primary" id="next" onclick="nextQuestion()" style="display:none">NEXT CHALLENGE →</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="brand">EQUALVERSE <span>NOVA</span></div>
+  <p>Beyond boundaries. Into possibilities.</p>
+  <p>Explore with curiosity. Build with equality.</p>
+</footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closePanel()">
+  <div class="modal-box">
+    <button class="btn close" onclick="closePanel()">✕</button>
+    <div class="eyebrow">NOVA DISCOVERY</div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <button class="btn primary" onclick="speak(document.getElementById('modalText').textContent)">▶ LISTEN</button>
+  </div>
+</div>
+
+<div id="toast">Discovery unlocked!</div>
+
+<script>
+/* THREE-DIMENSIONAL UNIVERSE */
+const canvas = document.getElementById('universe');
+let scene, camera, renderer, particles, core3D, ring;
+let threeReady = false;
+
+async function createUniverse() {
+  try {
+    const THREE = await import(
+      'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'
+    );
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(
+      65, window.innerWidth/window.innerHeight, .1, 1000
+    );
+    camera.position.z = 8;
+
+    renderer = new THREE.WebGLRenderer({
+      canvas, alpha:true, antialias:true
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    renderer.setSize(window.innerWidth,window.innerHeight);
+
+    const geometry = new THREE.BufferGeometry();
+    const positions = [];
+    for(let i=0;i<2200;i++) {
+      positions.push(
+        (Math.random()-.5)*35,
+        (Math.random()-.5)*24,
+        (Math.random()-.5)*30
+      );
+    }
+    geometry.setAttribute(
+      'position',
+      new THREE.Float32BufferAttribute(positions,3)
+    );
+    particles = new THREE.Points(
+      geometry,
+      new THREE.PointsMaterial({
+        color:0x91dfff,
+        size:.025,
+        transparent:true,
+        opacity:.85
+      })
+    );
+    scene.add(particles);
+
+    const sphere = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(1.8,4),
+      new THREE.MeshStandardMaterial({
+        color:0x536eff,
+        emissive:0x173d9a,
+        emissiveIntensity:1.2,
+        metalness:.7,
+        roughness:.2,
+        wireframe:true
+      })
+    );
+    core3D = sphere;
+    scene.add(sphere);
+
+    ring = new THREE.Mesh(
+      new THREE.TorusGeometry(2.4,.018,12,160),
+      new THREE.MeshBasicMaterial({color:0x72f3ff})
+    );
+    ring.rotation.x = 1.15;
+    scene.add(ring);
+
+    scene.add(new THREE.AmbientLight(0x9abaff,1.5));
+    const light = new THREE.PointLight(0x72f3ff,35,30);
+    light.position.set(3,3,5);
+    scene.add(light);
+
+    threeReady = true;
+    animate();
+  } catch(error) {
+    console.log('3D fallback active:',error);
+  }
+}
+
+function animate() {
+  if(!threeReady) return;
+  requestAnimationFrame(animate);
+  core3D.rotation.x += .002;
+  core3D.rotation.y += .004;
+  ring.rotation.z += .002;
+  particles.rotation.y += .00025;
+  renderer.render(scene,camera);
+}
+
+createUniverse();
+
+window.addEventListener('resize',()=>{
+  if(!threeReady) return;
+  camera.aspect=window.innerWidth/window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+/* INTERACTIVE NAVIGATION */
+function enterWorld() {
+  document.querySelector('#world').scrollIntoView({behavior:'smooth'});
+  showToast('Welcome, explorer. Your journey begins.');
+  speak('Welcome to Equalverse Nova. Choose a dimension and begin exploring.');
+}
+
+function openPanel(title,text) {
+  document.getElementById('modalTitle').textContent=title;
+  document.getElementById('modalText').textContent=text;
+  document.getElementById('modal').classList.add('open');
+  speak(title+'. '+text);
+}
+function closePanel() {
+  document.getElementById('modal').classList.remove('open');
+}
+
+/* AUDIO GUIDANCE */
+function speak(text) {
+  if(!('speechSynthesis' in window)) {
+    showToast('Audio guidance is not supported in this browser.');
+    return;
+  }
+  speechSynthesis.cancel();
+  const voice = new SpeechSynthesisUtterance(text);
+  voice.rate=.94;
+  voice.pitch=1;
+  voice.lang='en-IN';
+  speechSynthesis.speak(voice);
+}
+
+/* CHALLENGE SYSTEM */
+const questions=[
+  {
+    q:'What does equal opportunity mean?',
+    a:['Everyone receives the exact same outcome','Everyone has a fair chance to participate and succeed','Nobody is allowed to make different choices','Everyone must have identical interests'],
+    correct:1,
+    explanation:'Equal opportunity means removing unfair barriers so people have a fair chance to participate and succeed.'
+  },
+  {
+    q:'Which action best demonstrates inclusion?',
+    a:['Ignoring different viewpoints','Allowing only popular opinions','Making sure different people can participate and be heard','Giving everyone the same job'],
+    correct:2,
+    explanation:'Inclusion means making participation possible and ensuring different voices are respected.'
+  },
+  {
+    q:'A team selects members only because of stereotypes. What is the main problem?',
+    a:['The team is too large','Decisions are based on assumptions instead of individual ability','The team has too many ideas','The project is too difficult'],
+    correct:1,
+    explanation:'Stereotypes can lead to unfair decisions. People should be considered as individuals.'
+  },
+  {
+    q:'Why is accessibility important?',
+    a:['It makes services exclusive','It removes unnecessary barriers to participation','It prevents people from learning','It makes every person identical'],
+    correct:1,
+    explanation:'Accessibility helps people with different needs use spaces, information and services.'
+  },
+  {
+    q:'What is the best response when someone is unfairly excluded?',
+    a:['Ignore the situation','Join in excluding them','Listen, challenge the unfairness and support inclusion','Assume nothing can change'],
+    correct:2,
+    explanation:'Respectful action and support can help challenge exclusion and create a fairer environment.'
+  }
+];
+
+let current=0;
+let xp=0;
+let answered=false;
+
+function renderQuestion() {
+  const q=questions[current];
+  answered=false;
+  document.getElementById('qcount').textContent=
+    'CHALLENGE '+String(current+1).padStart(2,'0');
+  document.getElementById('question').textContent=q.q;
+  document.getElementById('feedback').textContent='';
+  document.getElementById('next').style.display='none';
+  const area=document.getElementById('answers');
+  area.innerHTML='';
+  q.a.forEach((answer,index)=>{
+    const button=document.createElement('button');
+    button.className='answer';
+    button.textContent=String.fromCharCode(65+index)+'. '+answer;
+    button.onclick=()=>chooseAnswer(index,button);
+    area.appendChild(button);
+  });
+}
+
+function chooseAnswer(index,button) {
+  if(answered) return;
+  answered=true;
+  const q=questions[current];
+  document.querySelectorAll('.answer').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.correct) b.classList.add('correct');
+  });
+  if(index===q.correct) {
+    xp+=20;
+    document.getElementById('feedback').textContent='✓ CORRECT! '+q.explanation;
+    showToast('+20 discovery points');
+  } else {
+    button.classList.add('wrong');
+    document.getElementById('feedback').textContent='Not quite. '+q.explanation;
+  }
+  updateXP();
+  document.getElementById('next').style.display='inline-block';
+}
+
+function nextQuestion() {
+  current=(current+1)%questions.length;
+  renderQuestion();
+}
+
+function updateXP() {
+  document.getElementById('xp').textContent=
+    String(xp).padStart(3,'0')+' XP';
+  document.getElementById('xpbar').style.width=
+    Math.min(100,xp%100)+'%';
+  document.getElementById('level').textContent=
+    'LEVEL '+String(Math.floor(xp/100)+1).padStart(2,'0')+
+    ' · '+(xp>=100?'RISING EXPLORER':'NEW EXPLORER');
+}
+
+let toastTimer;
+function showToast(message) {
+  const t=document.getElementById('toast');
+  t.textContent=message;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2600);
+}
+
+renderQuestion();
+</script>
+</body>
+</html>
